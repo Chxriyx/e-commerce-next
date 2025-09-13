@@ -1,0 +1,75 @@
+import React, { useState } from 'react';
+
+interface Faq {
+  title: string;
+  details: string;
+}
+
+interface Course {
+  faqs: Faq[]; // Changed to lowercase 'faqs' to match your provided structure
+}
+
+interface FaqsProps {
+  course: Course;
+}
+
+const Faqs: React.FC<FaqsProps> = ({ course }) => {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const toggleFaq = (index: number) => {
+    setActiveIndex(activeIndex === index ? null : index);
+  };
+
+  // Debugging log to check course data
+  // console.log('Course Data:', course);
+
+  const faqs = course.faqs;
+
+  if (!Array.isArray(faqs) || faqs.length === 0) {
+    // Don't render the FAQ section if faqs is not an array or is empty
+    return null;
+  }
+
+  return (
+    <div>
+      <h2 className="text-base font-medium text-purple-800 uppercase">Frequently Asked Questions (FAQ’s)</h2>
+      <h1 className="text-lg sm:text-2xl font-semibold text-black-600 mt-3">Key Information About PRINCE2® Certification</h1>
+      <div className="mt-10">
+        <div className="bg-white rounded-xl border border-gray-300">
+          {faqs.map((item, index) => (
+            <div key={index} className={`border-b border-gray-300 ${index === faqs.length - 1 ? 'last:border-0' : ''}`}>
+              <div
+                className="p-7 bg-transparent flex items-center justify-between cursor-pointer rounded-3"
+                onClick={() => toggleFaq(index)}
+              >
+                <span className="text-black-600 font-medium medium-base">{item.title}</span>
+                <div className="">
+                <svg
+                  className={`w-4 h-4 transition-transform duration-200 ${activeIndex === index ? 'rotate-180' : ''}`}
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"
+                  />
+                </svg>
+                </div>
+              </div>
+              {activeIndex === index && (
+                <div className="bg-transparent px-7 pb-7">
+                  <div className="text-black-600 font-normal text-sm">{item.details}</div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Faqs;

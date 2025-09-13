@@ -1,0 +1,728 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+}
+
+.round-section {
+  /* -webkit-clip-path: polygon(20% 0%, 80% 0%, 100% 0, 100% 90%, 65% 100%, 35% 100%, 0 90%, 0 0);
+  clip-path: polygon(20% 0%, 80% 0%, 100% 0, 100% 90%, 65% 100%, 35% 100%, 0 90%, 0 0); */
+  padding-bottom: 80px;
+}
+
+@media only screen and (min-width: 991px) {
+.course-hero-clip-path {
+    clip-path: polygon(0 0, 100% 0, 100% 75%, 55% 100%, 0 150%);
+    /* background-color: #4C4486; */
+  }
+}
+
+.course-hero-clip-path {
+  /* background-color: #4C4486; */
+
+  z-index: -1;
+}
+
+
+@media only screen and (max-width: 830px) {
+  .round-section {
+    -webkit-clip-path: none;
+    clip-path: none;
+  }
+
+  .round-section .container {
+    padding-bottom: 0;
+  }
+}
+
+/* scroller tabs section */
+.hero-content {
+  padding: 2rem;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.hero-description {
+  font-size: 1rem;
+}
+
+.hero-buttons {
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .hero-content {
+    padding: 4rem;
+  }
+
+  .hero-title {
+    font-size: 4rem;
+    line-height: 1.2;
+  }
+
+  .hero-description {
+    font-size: 1.25rem;
+  }
+
+  .hero-buttons {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-content {
+    padding: 6rem;
+  }
+
+  .hero-title {
+    font-size: 5rem;
+  }
+
+  .hero-description {
+    font-size: 1.5rem;
+  }
+}
+
+
+
+/* Testimonial slider */
+
+.testimonialWrapper .splide__pagination__page{
+  background: #a3a3a3;
+    border: 0;
+    border-radius: 8px !important;
+    display: inline-block;
+    height: 4px !important;
+    margin: 0 5px !important;
+    opacity: .7;
+    padding: 0;
+    position: relative;
+    transition: transform .2s linear;
+    width: 100px !important;
+}
+
+.testimonialWrapper .splide__pagination{
+  bottom: -2rem !important;
+}
+
+.testimonialWrapper .splide__pagination__page.is-active {
+  background: #252525 !important;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.testimonial-desc{
+  height: 77px;
+  overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+
+/* Top Drawer css smooth animation part */
+.drawer {
+  transform: translateY(-100%);
+  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  opacity: 0;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.drawer.drawer-open {
+  transform: translateY(0);
+  opacity: 1;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Section start and section body css part */
+section {
+  transition: opacity 0.1s ease-in-out, top 0.6s ease-in-out;
+}
+
+@media (max-width: 991px) {
+  /* .sticky {
+    display: none;
+  } */
+}
+
+/* Course page and price card css */
+
+.PriceCard {
+  transition: all 0.6s ease-in-out, opacity 0.3s ease-in-out;
+  position: absolute;
+  width: 100%;
+}
+
+.PriceCard.fixed {
+  position: fixed;
+  width: 100%;
+}
+
+.related-courses-style {
+  transition: all .3s ease-in-out;
+  width: 100%;
+  position: absolute;
+  top: auto;
+  bottom: 0;
+}
+
+@media (min-width: 991px) {
+  .PriceCard.fixed {
+    left: auto;
+    right: auto;
+    /* width: calc(30% - 20px); */
+    width: 100%;
+    /* Adjust based on your grid system */
+  }
+
+}
+
+.PriceCard img {
+  transition: opacity 0.3s ease-in-out, max-height 0.3s ease-in-out;
+}
+
+.PriceCard.fixed img {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+}
+
+/* section right side shadow */
+.stickyWrapper::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 6rem;
+  content: "";
+  z-index: 2;
+  background: linear-gradient(90deg, hsla(40, 30%, 96%, 0), rgba(244, 246, 248, 0) .01%, #fff 98.9%);
+}
+
+/* mobile top drawer right side shadow */
+.drawerStickywrapper::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 2rem;
+  content: "";
+  z-index: 2;
+  background: linear-gradient(90deg, hsla(40, 30%, 96%, 0), rgba(244, 246, 248, 0) .01%, #fff 98.9%);
+}
+
+/* Desktop drawer right side shadow */
+@media (min-width: 991px) {
+
+  .drawerStickywrapper::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 2rem;
+    content: "";
+    z-index: 2;
+    background: linear-gradient(90deg, hsla(40, 30%, 96%, 0), rgba(244, 246, 248, 0) .01%, #ffffff 98.9%);
+  }
+}
+
+/* EntryRequirement */
+
+.EntryRequirement {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 221px;
+  /* Adjust height as needed */
+}
+
+.Guidance {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 314px;
+}
+
+.AwardingImage {
+  width: -moz-available;
+}
+
+@media screen and (max-width: 991px) {
+  .tutor {
+    width: 180px;
+    height: 220px;
+  }
+}
+
+/* Curriculum Css */
+
+.accordionIcon {
+  transition: transform 0.3s;
+}
+
+.rotated {
+  transform: rotate(180deg);
+}
+
+.last\:border-0 {
+  border-bottom: 0;
+}
+
+.tutorImg {
+  width: -moz-available;
+}
+
+/* Timeline */
+/*===============*/
+.timeline-container {
+  counter-reset: timeline-counter;
+}
+
+/*Combined*/
+.timeline-container,
+.timeline-container li {
+  position: relative;
+}
+
+.timeline-container:after,
+.timeline-container li:before,
+.timeline-container li>div:before,
+.timeline-container li:first-child div:after,
+.timeline-container li:last-child div:after {
+  content: '';
+  position: absolute;
+}
+
+
+.timeline-container:after,
+.timeline-container li small,
+.timeline-container li:first-child div:after,
+.timeline-container li:last-child div:after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline-container li small,
+.timeline-container li>div:before {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/*clearfix*/
+.timeline-container li:after {
+  clear: both;
+  content: '';
+  display: table;
+}
+
+.timeline-container li {
+  margin: 20px 0;
+}
+
+.timeline-container li:first-child {
+  margin-top: 0;
+}
+
+.timeline-container li:last-child {
+  margin-bottom: 0;
+}
+
+/*timeline content*/
+.timeline-container li>div {
+  width: 40%;
+  padding: 25px 20px;
+  border-radius: 8px;
+}
+
+.timeline-container li:nth-child(odd)>div {
+  float: left;
+}
+
+.timeline-container li:nth-child(even)>div {
+  float: right;
+}
+
+/* Main vertical line middile */
+.timeline-container:after {
+  width: 2px;
+  height: 100%;
+  border: 2px dashed #C0BFF3;
+  top: 0;
+  bottom: 0;
+}
+
+/* date */
+.timeline-container li small {
+  position: absolute;
+  color: #555;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 20px;
+}
+
+.timeline-container li:nth-child(even) small {
+  margin-left: 0;
+  left: auto;
+  right: 50%;
+  margin-right: 20px;
+}
+
+/* circle with Number */
+.timeline-container li::before {
+  height: 40px;
+  width: 40px;
+  border-radius: 50px;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  counter-increment: timeline-counter;
+  content: counter(timeline-counter, decimal-leading-zero);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  background-color: blueviolet;
+  font-weight: bold;
+}
+
+/* Horizontal line */
+.timeline-container li>div:before {
+  height: 2px;
+  border: 2px dashed #C0BFF3;
+  left: 40%;
+  width: 10%;
+}
+
+.timeline-container li:nth-child(even) div:before {
+  left: auto;
+  right: 40%;
+}
+
+/* Remove the top part of main vertical line */
+.timeline-container li:first-child div:after,
+.timeline-container li:last-child div:after {
+  width: 3px;
+  top: 0;
+  background-color: #F6F4FE;
+  height: 50%;
+  z-index: 1;
+}
+
+.timeline-container li:last-child div:after {
+  top: auto;
+  bottom: 0;
+}
+
+
+/* Responsive CSS */
+@media screen and (max-width: 767px) {
+
+  .timeline-container li:nth-child(odd)>div,
+  .timeline-container li:nth-child(even)>div {
+    float: right;
+    width: 95%;
+  }
+
+  .timeline-container li:first-child div:after,
+  .timeline-container li:last-child div:after {
+    content: none;
+  }
+
+  .timeline-container:after,
+  .timeline-container li:first-child div:after,
+  .timeline-container li:last-child div:after,
+  .timeline-container li:before {
+    top: 0;
+    left: 0;
+  }
+
+  .timeline-container li small,
+  .timeline-container li:nth-child(even) small {
+    top: 0;
+    left: 3%;
+    margin: 0;
+    right: auto;
+  }
+
+  .timeline-container li {
+    margin: 0;
+    padding: 35px 0;
+  }
+
+  .timeline-container li:last-child>div:after {
+    content: '';
+    height: 7px;
+    width: 8px;
+    position: absolute;
+    top: 100%;
+    border: 3px solid #fff;
+    z-index: 2;
+    background-color: #ffffff;
+  }
+
+}
+
+@media screen and (max-width: 767px) {
+  .timeline-container li>div::before {
+    border: 0;
+  }
+}
+
+/* End Timeline Css */
+
+/* Who is this course for ? */
+
+.sliderwho .slider-inside-wrapper {
+  position: absolute;
+  padding-left: 10px;
+  padding-bottom: 20px;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(180.13deg, rgba(135, 67, 228, 0) 50.15%, rgba(135, 67, 228, 0.8) 99.88%);
+  padding-top: 100px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.sliderwho .slider-card-btn {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: #141414;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background-color: rgb(255, 255, 255);
+  width: max-content;
+}
+
+.sliderwho .slider-card-text {
+  width: 225px;
+  height: 70px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.privacy .splide__arrow--next,
+.sliderwho .splide__arrow--next {
+  right: -2rem !important;
+}
+
+.privacy .splide__arrow--prev,
+.sliderwho .splide__arrow--prev {
+  left: -2rem !important;
+}
+
+.privacy .splide__arrow,
+.sliderwho .splide__arrow {
+  width: 60px !important;
+  height: 60px !important;
+  background-color: white !important;
+  opacity: 1 !important;
+  box-shadow: 0px 4px 4px 0px #0000001A;
+}
+
+
+/* End Who is this course for ? */
+
+
+/* modal css */
+
+.contactBg{
+    background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      width: 100%;
+}
+
+.modal {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+video {
+  width: 100%;
+  border-radius: 8px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-fadeOut {
+  animation: fadeOut 0.5s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.5s ease-out;
+}
+
+.animate-scaleOut {
+  animation: scaleOut 0.5s ease-out;
+}
+
+.play-button-container {
+  position: relative;
+}
+
+.wave-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.wave {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  animation: wave 2s infinite;
+}
+
+.wave:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.wave:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes wave {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.PhoneInputInput:active:focus:focus-visible{
+  outline: 0 !important;
+}
+
+:focus-visible{
+  outline: 0 !important;
+}
+
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input-container {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 0;
+  opacity: 0;
+  transition: width 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
+}
+
+.search-input-container.open {
+  width: 300px;
+  /* Increased width */
+  opacity: 1;
+}
+
+.search-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Responsive behavior */
+@media (max-width: 600px) {
+  .search-input-container.open {
+    width: 200px;
+    /* Increased width for smaller screens */
+  }
+}
+
+.contactDescription{
+    height: 77px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+}
+
+.will-change-auto {
+  will-change: auto;
+  z-index: 9 !important;
+}
+
